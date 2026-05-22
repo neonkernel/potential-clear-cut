@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ClearCut — pick a direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg: oklch(0.18 0.012 264); --surface: oklch(0.22 0.014 264);
+    --line: oklch(0.32 0.016 264); --text: oklch(0.95 0.008 264);
+    --muted: oklch(0.72 0.012 264); --accent: oklch(0.82 0.15 78);
+    --sm:12px; --md:24px; --lg:48px;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--text);font-family:"Hanken Grotesk",sans-serif;line-height:1.6;padding:var(--lg) var(--md) 80px}
+  .wrap{max-width:1080px;margin:0 auto}
+  h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-0.03em;line-height:1.02}
+  .lede{color:var(--muted);max-width:60ch;margin-top:var(--sm);font-size:1.1rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--md);margin-top:var(--lg)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s}
+  .card:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .swatch{height:120px;display:flex;align-items:flex-end;padding:14px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.4rem}
+  .a{background:radial-gradient(120% 120% at 80% 0,oklch(0.27 0.05 78),oklch(0.18 0.012 264));color:oklch(0.82 0.15 78)}
+  .b{background:oklch(0.97 0.013 85);color:oklch(0.58 0.16 38)}
+  .c{background:oklch(0.72 0.17 52);color:oklch(0.22 0.04 50)}
+  .body{padding:var(--md);display:flex;flex-direction:column;gap:8px;flex:1}
+  .tag{font-size:0.74rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .name{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:1.25rem}
+  .desc{color:var(--muted);font-size:0.95rem}
+  .go{margin-top:auto;padding-top:var(--sm);color:var(--text);font-weight:600}
+  .note{margin-top:var(--lg);color:var(--muted);font-size:0.92rem;border-top:1px solid var(--line);padding-top:var(--md)}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Three directions for ClearCut</h1>
+    <p class="lede">Each is a real, working mockup of the background-remover page — same product, different soul. Open them, click around, then tell me which one (or mix) to build for real.</p>
+
+    <div class="grid">
+      <a class="card" href="./variant-a.html">
+        <div class="swatch a">A</div>
+        <div class="body">
+          <span class="tag">Premium · Refined Dark</span>
+          <span class="name">The pro tool</span>
+          <span class="desc">Tinted near-black, a single warm-gold accent, generous space. Reads as expensive and serious. Survives white-labeling for any client.</span>
+          <span class="go">Open variant A →</span>
+        </div>
+      </a>
+
+      <a class="card" href="./variant-b.html">
+        <div class="swatch b">B</div>
+        <div class="body">
+          <span class="tag">Bright · Editorial Studio</span>
+          <span class="name">The maker's tool</span>
+          <span class="desc">Warm paper, a Gloock serif headline, terracotta accent. Approachable, creative-studio energy. Great for marketing & creative teams.</span>
+          <span class="go">Open variant B →</span>
+        </div>
+      </a>
+
+      <a class="card" href="./variant-c.html">
+        <div class="swatch c">C</div>
+        <div class="body">
+          <span class="tag">Bold · Vivid + Drag Slider</span>
+          <span class="name">The showstopper</span>
+          <span class="desc">Saturated field, huge type, and a draggable before/after slider you can grab. Maximum punch in a live pitch.</span>
+          <span class="go">Open variant C →</span>
+        </div>
+      </a>
+    </div>
+
+    <p class="note">These are static design samples (placeholder subjects, no upload yet). The working tool with real background removal is the next step once you pick a direction — its engine is already running at <code>localhost:8080</code>.</p>
+  </div>
+</body>
+</html>

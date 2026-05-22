@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ClearCut — Variant C · Bold & Vivid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;900&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:      oklch(0.72 0.17 52);    /* vivid tangerine field */
+    --ink:     oklch(0.22 0.04 50);
+    --paper:   oklch(0.98 0.01 80);
+    --accent:  oklch(0.45 0.12 265);   /* deep cobalt */
+    --line:    oklch(0.62 0.14 52);
+    --space-sm: 12px; --space-md: 24px; --space-lg: 48px; --space-xl: 80px;
+    --display: "Unbounded", sans-serif;
+    --body: "Sora", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--space-md); }
+  header { display: flex; justify-content: space-between; align-items: center; padding: var(--space-md) 0; }
+  .brand { font-family: var(--display); font-weight: 900; font-size: 1.25rem; letter-spacing: -0.04em; }
+  nav { display: flex; gap: var(--space-md); font-size: 0.92rem; font-weight: 500; }
+  nav a { color: var(--ink); text-decoration: none; }
+  .cta { background: var(--ink); color: var(--paper); border: none; padding: 12px 22px; border-radius: 999px; font-family: var(--body); font-weight: 600; cursor: pointer; }
+  .cta.invert { background: var(--paper); color: var(--ink); }
+
+  .hero { padding: var(--space-lg) 0 var(--space-md); }
+  h1 { font-family: var(--display); font-weight: 900; font-size: clamp(3.4rem, 12vw, 9rem); line-height: 0.82; letter-spacing: -0.05em; text-transform: uppercase; }
+  h1 span { display: block; }
+  h1 .o { color: var(--paper); }
+  .sub { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-md); margin-top: var(--space-md); flex-wrap: wrap; }
+  .lede { font-size: 1.2rem; font-weight: 500; max-width: 34ch; }
+  .actions { display: flex; gap: var(--space-sm); }
+
+  /* drag compare */
+  .compare { position: relative; margin: var(--space-lg) 0 var(--space-md); border-radius: 20px; overflow: hidden; aspect-ratio: 16/9; user-select: none; touch-action: none; box-shadow: 0 30px 60px -30px oklch(0.2 0.05 50 / 0.6); cursor: ew-resize; }
+  .layer { position: absolute; inset: 0; display: grid; place-items: center; }
+  .before { background: radial-gradient(120% 140% at 25% 20%, oklch(0.6 0.18 320), oklch(0.45 0.16 250)); }
+  .after { background-color: var(--paper);
+    background-image:
+      linear-gradient(45deg, oklch(0.9 0.02 80) 25%, transparent 25%),
+      linear-gradient(-45deg, oklch(0.9 0.02 80) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, oklch(0.9 0.02 80) 75%),
+      linear-gradient(-45deg, transparent 75%, oklch(0.9 0.02 80) 75%);
+    background-size: 26px 26px; background-position: 0 0, 0 13px, 13px -13px, -13px 0;
+    clip-path: inset(0 0 0 var(--split, 50%)); }
+  .layer svg { width: 30%; filter: drop-shadow(0 20px 26px oklch(0 0 0 / 0.3)); }
+  .handle { position: absolute; top: 0; bottom: 0; left: var(--split, 50%); width: 3px; background: var(--paper); transform: translateX(-50%); }
+  .knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 46px; height: 46px; border-radius: 50%; background: var(--paper); color: var(--ink); display: grid; place-items: center; font-weight: 700; box-shadow: 0 6px 16px oklch(0 0 0 / 0.3); }
+  .badge { position: absolute; top: 16px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 6px 12px; border-radius: 999px; }
+  .badge.l { left: 16px; } .badge.r { right: 16px; background: var(--accent); }
+
+  .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-md); font-weight: 600; padding-bottom: var(--space-xl); }
+  .tagb { background: oklch(0.78 0.12 52); border-radius: 999px; padding: 8px 16px; font-size: 0.9rem; }
+  @media (max-width: 760px){ nav{ display:none; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">◐ CLEARCUT</div>
+      <nav><a href="#">Tool</a><a href="#">Pricing</a><a href="#">API</a><a href="#">About</a></nav>
+      <button class="cta">Start free</button>
+    </header>
+
+    <section class="hero">
+      <h1><span>Drop it.</span><span class="o">Cut it.</span><span>Done.</span></h1>
+      <div class="sub">
+        <p class="lede">The boldest background remover on the planet. Drag the slider — that's the whole product.</p>
+        <div class="actions">
+          <button class="cta invert">Upload image</button>
+          <button class="cta">Get the API</button>
+        </div>
+      </div>
+
+      <div class="compare" id="cmp">
+        <span class="badge l">Original</span>
+        <div class="layer before" id="c1"></div>
+        <div class="layer after" id="c2"></div>
+        <span class="badge r">Removed</span>
+        <div class="handle" id="handle"><div class="knob">⇆</div></div>
+      </div>
+
+      <div class="foot">
+        <span class="tagb">⚡ ~0.8s per image</span>
+        <span class="tagb">∞ Unlimited · zero API cost</span>
+        <span class="tagb">🔒 100% on-device</span>
+        <span class="tagb">⬇ Transparent PNG export</span>
+      </div>
+    </section>
+  </div>
+<script>
+  const shoe = `<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
+    <path d="M18 96 C40 92 70 86 96 70 C120 56 140 52 168 60 C196 68 222 80 226 100 C228 112 220 120 206 120 H36 C24 120 14 112 18 96 Z" fill="#e8413a"/>
+    <path d="M18 100 H226 C226 112 218 122 204 122 H40 C26 122 16 114 18 100 Z" fill="#f4f4f4"/>
+    <path d="M96 70 C112 78 120 92 122 108" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M118 60 C134 70 142 86 144 104" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M150 58 C168 66 178 84 180 102" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="196" cy="96" r="7" fill="#1d1d1d"/>
+  </svg>`;
+  document.getElementById('c1').innerHTML = shoe;
+  document.getElementById('c2').innerHTML = shoe;
+
+  const cmp = document.getElementById('cmp');
+  function setSplit(clientX){
+    const r = cmp.getBoundingClientRect();
+    let pct = ((clientX - r.left) / r.width) * 100;
+    pct = Math.max(2, Math.min(98, pct));
+    cmp.style.setProperty('--split', pct + '%');
+  }
+  let drag = false;
+  cmp.addEventListener('pointerdown', e => { drag = true; setSplit(e.clientX); cmp.setPointerCapture(e.pointerId); });
+  cmp.addEventListener('pointermove', e => { if (drag) setSplit(e.clientX); });
+  cmp.addEventListener('pointerup', () => drag = false);
+  cmp.style.setProperty('--split', '50%');
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ClearCut — Variant B · Bright Editorial Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:       oklch(0.97 0.013 85);
+    --paper:    oklch(0.99 0.008 85);
+    --ink:      oklch(0.26 0.03 60);
+    --muted:    oklch(0.5 0.03 60);
+    --line:     oklch(0.86 0.02 75);
+    --accent:   oklch(0.58 0.16 38);   /* terracotta */
+    --accent-2: oklch(0.62 0.09 160);  /* sage */
+    --space-sm: 12px; --space-md: 24px; --space-lg: 48px; --space-xl: 88px;
+    --display: "Gloock", serif;
+    --body: "Schibsted Grotesk", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 var(--space-md); }
+  header { display: flex; justify-content: space-between; align-items: baseline; padding: var(--space-md) 0; border-bottom: 1px solid var(--line); }
+  .brand { font-family: var(--display); font-size: 1.5rem; }
+  nav { display: flex; gap: var(--space-md); color: var(--muted); font-size: 0.92rem; }
+  nav a { color: inherit; text-decoration: none; }
+  .cta { background: var(--ink); color: var(--paper); border: none; padding: 11px 20px; border-radius: 4px; font-family: var(--body); font-weight: 600; cursor: pointer; }
+
+  .hero { padding: var(--space-xl) 0 var(--space-lg); display: grid; grid-template-columns: 1fr 0.85fr; gap: var(--space-lg); align-items: end; }
+  .kicker { font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1 { font-family: var(--display); font-weight: 400; font-size: clamp(3rem, 7.5vw, 6rem); line-height: 0.92; letter-spacing: -0.01em; margin-top: var(--space-md); }
+  h1 .u { color: var(--accent); }
+  .lede { color: var(--muted); font-size: 1.18rem; max-width: 40ch; }
+  .actions { display: flex; gap: var(--space-sm); align-items: center; margin-top: var(--space-md); }
+  .link { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+
+  .stage { margin: var(--space-md) 0 var(--space-xl); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); align-items: stretch; }
+  .frame { position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 4/5; border: 1px solid var(--line); }
+  .frame .cap { position: absolute; left: 14px; bottom: 14px; font-family: var(--display); font-size: 1rem; background: var(--paper); padding: 4px 12px; border-radius: 4px; }
+  .before { background: radial-gradient(120% 120% at 70% 20%, oklch(0.72 0.12 150), oklch(0.55 0.1 220)); }
+  .after { background-color: var(--paper);
+    background-image:
+      linear-gradient(45deg, oklch(0.9 0.015 80) 25%, transparent 25%),
+      linear-gradient(-45deg, oklch(0.9 0.015 80) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, oklch(0.9 0.015 80) 75%),
+      linear-gradient(-45deg, transparent 75%, oklch(0.9 0.015 80) 75%);
+    background-size: 24px 24px; background-position: 0 0, 0 12px, 12px -12px, -12px 0; }
+  .subject { position:absolute; inset:0; display:grid; place-items:center; }
+  .subject svg { width: 54%; filter: drop-shadow(0 16px 20px oklch(0 0 0 / 0.22)); }
+
+  .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: var(--space-md) 0; display: flex; gap: var(--space-lg); flex-wrap: wrap; color: var(--muted); }
+  .strip b { color: var(--ink); font-family: var(--display); font-weight: 400; font-size: 1.6rem; display:block; }
+  @media (max-width: 860px){ .hero, .stage { grid-template-columns: 1fr; } nav{ display:none; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">ClearCut<span style="color:var(--accent)">.</span></div>
+      <nav><a href="#">Studio</a><a href="#">Pricing</a><a href="#">Stories</a><a href="#">API</a></nav>
+      <button class="cta">Try it free</button>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="kicker">The background remover for makers</div>
+        <h1>Cut it <span class="u">clean.</span><br/>Keep the craft.</h1>
+      </div>
+      <div>
+        <p class="lede">A studio-grade cutout in a single drop. Runs on-device, so every image stays yours — and there's no meter running.</p>
+        <div class="actions">
+          <button class="cta">Upload a photo</button>
+          <a class="link" href="#">Watch the 20s demo</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage">
+      <div class="frame before">
+        <div class="subject" id="b1"></div>
+        <span class="cap">The shot</span>
+      </div>
+      <div class="frame after">
+        <div class="subject" id="b2"></div>
+        <span class="cap">The cutout</span>
+      </div>
+    </section>
+
+    <section class="strip">
+      <div><b>0.8s</b> average per image</div>
+      <div><b>∞</b> unlimited, no per-image fee</div>
+      <div><b>100%</b> on-device — nothing uploaded</div>
+      <div><b>PNG · WebP</b> transparent exports</div>
+    </section>
+  </div>
+<script>
+  const plant = `<svg viewBox="0 0 170 230" xmlns="http://www.w3.org/2000/svg">
+    <path d="M58 150 H112 L104 222 H66 Z" fill="#c2693a"/>
+    <path d="M54 138 H116 V152 H54 Z" fill="#d97f4d"/>
+    <g fill="#3f7d4f">
+      <path d="M85 140 C70 110 70 70 85 40 C100 70 100 110 85 140 Z"/>
+      <path d="M85 140 C55 120 40 92 40 64 C72 78 88 108 85 140 Z"/>
+      <path d="M85 140 C115 120 130 92 130 64 C98 78 82 108 85 140 Z"/>
+      <path d="M85 140 C66 132 40 122 28 100 C58 100 80 116 85 140 Z" fill="#4f9560"/>
+      <path d="M85 140 C104 132 130 122 142 100 C112 100 90 116 85 140 Z" fill="#4f9560"/>
+    </g>
+    <path d="M85 140 V44" stroke="#2c5f3a" stroke-width="3"/>
+  </svg>`;
+  document.getElementById('b1').innerHTML = plant;
+  document.getElementById('b2').innerHTML = plant;
+</script>
+</body>
+</html>
